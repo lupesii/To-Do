@@ -74,7 +74,7 @@ export default function Badge({
 
 	return (
 		<div className={badgeVariants({ variant, size, className })}>
-			<Text variant="body-md-bold" className={badgeTextVariants({ variant })}>
+			<Text variant="body-sm-bold" className={badgeTextVariants({ variant })}>
 				{children}
 			</Text>
 		</div>

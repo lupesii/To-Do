@@ -12,7 +12,7 @@ export const buttonIconVariants = cva(
 				none: "",
 				primary: "bg-green-base hover:bg-green-dark",
 				secondary: "bg-gray-200 hover:bg-pink-base",
-				terciary: "bg-transparent hover:bg-gray-200",
+				tertiary: "bg-transparent hover:bg-gray-200",
 			},
 			size: {
 				sm: "w-6 h-6 p-1 rounded",
@@ -35,7 +35,7 @@ export const buttonIconIconVariants = cva("transition", {
 			none: "",
 			primary: "fill-white",
 			secondary: "fill-pink-base group-hover:fill-white",
-			terciary: "fill-gray-300 group-hover:fill-gray-400",
+			tertiary: "fill-gray-300 group-hover:fill-gray-400",
 		},
 		size: {
 			sm: "w-4 h-4",

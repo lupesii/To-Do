@@ -44,7 +44,7 @@ export default function PageComponent() {
 				<div className="flex gap-1">
 					<ButtonIcon icon={TrashIcon} />
 					<ButtonIcon icon={TrashIcon} variant="secondary" />
-					<ButtonIcon icon={TrashIcon} variant="terciary" />
+					<ButtonIcon icon={TrashIcon} variant="tertiary" />
 					<ButtonIcon icon={TrashIcon} loading />
 				</div>
 

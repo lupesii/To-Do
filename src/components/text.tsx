@@ -1,16 +1,21 @@
 import { cva, type VariantProps } from "cva";
 import React from "react";
 
-export const textVariants = cva("font-sans text-gray-400", {
+export const textVariants = cva("font-sans", {
 	variants: {
 		variant: {
 			"body-sm-bold": "text-sm font-semibold leading-5",
 			"body-md": "text-base font-normal leading-6",
 			"body-md-bold": "text-base font-semibold leading-6",
 		},
+		color: {
+			default: "text-gray-400",
+			muted: "text-gray-300",
+		},
 	},
 	defaultVariants: {
 		variant: "body-md",
+		color: "default",
 	},
 });
 
@@ -24,12 +29,13 @@ export default function Text({
 	className,
 	children,
 	variant,
+	color,
 	...props
 }: TextProps) {
 	return React.createElement(
 		as,
 		{
-			className: textVariants({ variant, className }),
+			className: textVariants({ variant, color, className }),
 			...props,
 		},
 		children,
