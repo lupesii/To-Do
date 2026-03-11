@@ -3,18 +3,20 @@ import Text from "../components/text";
 import useTasks from "../hooks/useTasks";
 
 export default function TaskSummary() {
-	const { createdTasksCount, concludedTasksCount } = useTasks();
+	const { createdTasksCount, concludedTasksCount, isLoading } = useTasks();
 
 	return (
 		<>
 			<div className="flex items-center gap-2">
 				<Text color="muted">Tarefas Criadas</Text>
-				<Badge variant={"secondary"}>{createdTasksCount}</Badge>
+				<Badge variant={"secondary"} loading={isLoading}>
+					{createdTasksCount}
+				</Badge>
 			</div>
 
 			<div className="flex items-center gap-2">
 				<Text color="muted">Concluídas</Text>
-				<Badge>
+				<Badge loading={isLoading}>
 					{concludedTasksCount} de {createdTasksCount}
 				</Badge>
 			</div>

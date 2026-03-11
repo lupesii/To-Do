@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from "cva";
+import SpinnerIcon from "../assets/icons/spinner.svg?react";
 import Icon from "./icon";
 import Skeleton from "./skeleton";
 
@@ -20,11 +21,15 @@ export const buttonIconVariants = cva(
 			disabled: {
 				true: "opacity-50 pointer-events-none",
 			},
+			handling: {
+				true: "pointer-events-none",
+			},
 		},
 		defaultVariants: {
 			variant: "primary",
 			size: "sm",
 			disabled: false,
+			handling: false,
 		},
 	},
 );
@@ -52,6 +57,7 @@ interface ButtonIconProps
 		VariantProps<typeof buttonIconVariants> {
 	icon: React.ComponentProps<typeof Icon>["svg"];
 	loading?: boolean;
+	handling?: boolean;
 }
 
 export default function ButtonIcon({
@@ -61,6 +67,7 @@ export default function ButtonIcon({
 	disabled,
 	className,
 	children,
+	handling,
 	icon: IconComponent,
 	...props
 }: ButtonIconProps) {
@@ -79,7 +86,8 @@ export default function ButtonIcon({
 			{...props}
 		>
 			<Icon
-				svg={IconComponent}
+				svg={handling ? SpinnerIcon : IconComponent}
+				animate={handling}
 				className={buttonIconIconVariants({ variant, size })}
 			/>
 		</button>

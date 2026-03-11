@@ -12,10 +12,12 @@ export const textVariants = cva("font-sans", {
 			default: "text-gray-400",
 			muted: "text-gray-300",
 		},
+
 	},
 	defaultVariants: {
 		variant: "body-md",
 		color: "default",
+
 	},
 });
 

@@ -1,8 +1,12 @@
+import { useState } from "react";
 import useLocalStorage from "use-local-storage";
+import { delay } from "../helpers/utils";
 import { TASKS_KEY, type Task, TaskState } from "../types/task";
 
 export default function useTask() {
 	const [tasks, setTasks] = useLocalStorage<Task[]>(TASKS_KEY, []);
+	const [isUpdating, setIsUpdating] = useState(false);
+	const [isDeleting, setIsDeleting] = useState(false);
 
 	function prepareTask() {
 		setTasks([
@@ -15,7 +19,11 @@ export default function useTask() {
 		]);
 	}
 
-	function updateTask(id: string, payload: { title: Task["title"] }) {
+	async function updateTask(id: string, payload: { title: Task["title"] }) {
+		setIsUpdating(true);
+		await delay(1000);
+		setIsUpdating(false);
+
 		setTasks(
 			tasks.map((task) =>
 				task.id === id
@@ -29,8 +37,11 @@ export default function useTask() {
 		);
 	}
 
-	function deleteTask(id: string) {
+	async function deleteTask(id: string) {
+		setIsDeleting(true);
+		await delay(1000);
 		setTasks(tasks.filter((task) => task.id !== id));
+		setIsDeleting(false);
 	}
 
 	function updateTaskStatus(id: string, completed: boolean) {
@@ -46,5 +57,7 @@ export default function useTask() {
 		updateTask,
 		deleteTask,
 		updateTaskStatus,
+		isDeleting,
+		isUpdating,
 	};
 }
